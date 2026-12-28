@@ -81,7 +81,7 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px}
 <nav class="side" aria-label="主選單"><h1>向東報價單</h1><div class="co">向東車庫有限公司<br>統編 60496748</div><div id="nav"></div><a class="out" href="https://prayn777.github.io/eastward-app/ledger.html">向東記帳 ↗</a></nav>
 <main><div id="msg" role="status">讀取報價單中…</div>
 <style>
-#qlist,#qset{max-width:1000px}#qed{max-width:1292px}#quote .qwrap{display:grid;grid-template-columns:auto minmax(300px,480px);gap:18px;align-items:start}
+#quote .qwrap{display:grid;grid-template-columns:794px minmax(300px,480px);gap:18px;align-items:start}
 #qpages{display:flex;flex-direction:column;gap:18px}
 .qpage{width:794px;height:1123px;background:#fff;color:#111;box-shadow:0 2px 14px #0002;padding:46px 46px 40px;position:relative;font:13px/1.45 "PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;overflow:hidden}
 .qhd{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px}.qhd h1{font-size:23px;margin:14px 0 0 190px;letter-spacing:2px;font-weight:700}
@@ -110,10 +110,32 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px}
 .qpay{display:grid;grid-template-columns:70px minmax(0,1fr) 90px 28px;gap:6px;padding:4px 14px}.qpay input{height:30px;font-size:13px;width:100%}
 .qmeta{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 14px}.qmeta label{font-size:12.5px;color:var(--mute)}.qmeta label>*{display:block;width:100%;margin-top:3px}
 </style>
+<style>
+/* 整體版面：上方固定工具列、內容置中、列高和字級一致 */
+html,body{font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased;background:#f3f5f7}
+.app{grid-template-columns:208px minmax(0,1fr)}
+.side{padding:0 10px 16px}.side h1{font-size:16px;margin:0 10px;height:60px;display:flex;align-items:center;letter-spacing:.04em}.side .co{margin:0 10px 16px;padding-bottom:16px;border-bottom:1px solid #ffffff1f;line-height:1.7}
+.side button{height:38px;align-items:center;padding:0 12px;margin-bottom:2px;color:#c5d1d8}.side button[aria-current]{background:#ffffff1c;box-shadow:inset 3px 0 #d9a441}.side a.out{padding:8px 12px}
+main{padding:0 0 64px;--w:1200px}#qed{--w:1292px}#qset{--w:1040px}
+.hd{position:sticky;top:0;z-index:5;height:60px;margin:0 0 24px;padding:0 max(28px,calc((100% - var(--w))/2));background:#fff;border-bottom:1px solid var(--line)}.hd h2{font-size:18px;font-weight:600;letter-spacing:.02em}
+#qlist>:not(.hd),#qed>:not(.hd),#qset>:not(.hd),#msg{width:min(100% - 56px,var(--w));margin-inline:auto}#msg{margin-top:20px}
+.tip{margin-block:0 14px;font-size:13px}
+.btn,.go{height:34px;font-size:14px}.btn.sm{height:28px}.btn.link{height:auto}
+select{appearance:none;padding-right:26px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%236b7680' stroke-width='1.5'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 9px center;cursor:pointer}.hd select{height:34px}
+input::placeholder{color:#98a2ab}input[type=checkbox]{accent-color:var(--navy);width:16px;height:16px;cursor:pointer}
+.tabs{display:flex;align-items:center;padding:0 16px;height:54px;border-bottom:1px solid var(--line);gap:24px}.tabs input{margin-left:auto;width:240px;height:34px}
+.tabs button{border:0;background:none;height:54px;padding:2px 0 0;cursor:pointer;color:var(--mute);border-bottom:2px solid transparent}.tabs button:hover{color:var(--ink)}.tabs button[aria-pressed=true]{color:var(--navy);font-weight:600;border-color:var(--navy)}.tabs button span{margin-left:6px;font-size:13px;font-weight:400;color:var(--mute);font-variant-numeric:tabular-nums}
+.ql{table-layout:fixed}.t.ql th{position:static;height:42px;padding:0 16px;font-size:13px;font-weight:500;color:var(--mute)}.t.ql td{height:50px;padding:0 16px;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-variant-numeric:tabular-nums}.t.ql tr:last-child td{border-bottom:0}
+.ql .shop{font-weight:600}.ql .bal{font-weight:600}.t.ql .ck{text-align:center;padding:0}.ql .ck label{display:grid;place-items:center;height:49px;cursor:pointer}
+.ql tr.done td{color:#8b959d;background:#fafbfc}.ql tr.done .shop,.ql tr.done .bal{font-weight:400}
+.donel{display:flex;align-items:center;gap:7px;margin-right:6px;cursor:pointer;white-space:nowrap}
+.qside{top:84px;max-height:calc(100vh - 100px)}
+.t.qcfg th{top:60px;z-index:2;height:42px;font-size:13px;font-weight:500;color:var(--mute)}.t.qcfg td{padding:5px 6px}.qcfg input,.qcfg select{height:32px;font-size:14px;padding-left:8px}.t tr.gp td{font-size:14px;font-weight:600;padding:10px 14px;border-top-width:1px;border-top-color:#c9d5de;background:#eef2f5}
+</style>
 <section id="quote">
 <div id="qlist"><div class="hd"><h2>報價單</h2><select id="qnt" style="width:120px"><option>棚式</option><option>鷗翼</option><option>硬棚</option><option>廂型車</option></select><button class="btn" id="qimp">匯入</button><input type="file" id="qimf" accept=".json,application/json" hidden><button class="btn pri" id="qnew">新增報價單</button></div>
-<div class="card"><div class="bar"><input id="qq" type="search" placeholder="搜尋店家或客戶" style="width:260px"></div><table class="t"><thead><tr><th>填表日期</th><th>店家名稱</th><th>客戶姓名</th><th>車型</th><th class="n">報價（含稅取整）</th><th class="n">已收</th><th class="n">尾款</th></tr></thead><tbody id="qtb"></tbody></table></div></div>
-<div id="qed" hidden><div class="hd"><button class="btn link" id="qback">‹ 報價單列表</button><h2 id="qtitle"></h2><span class="mute" id="qsaved"></span><button class="btn" id="qcopy">複製成新報價單</button><button class="btn del" id="qdel">刪除</button><button class="btn pri" id="qpdf">下載 PDF</button></div>
+<div class="card"><div class="tabs" id="qtabs"><button data-f="">全部<span></span></button><button data-f="0">進行中<span></span></button><button data-f="1">已結案<span></span></button><input id="qq" type="search" placeholder="搜尋店家或客戶"></div><table class="t ql"><colgroup><col style="width:12%"><col style="width:20%"><col style="width:15%"><col style="width:10%"><col style="width:12%"><col style="width:12%"><col style="width:12%"><col style="width:7%"></colgroup><thead><tr><th>填表日期</th><th>店家名稱</th><th>客戶姓名</th><th>車型</th><th class="n">報價</th><th class="n">已收</th><th class="n">尾款</th><th class="ck">已結案</th></tr></thead><tbody id="qtb"></tbody></table></div></div>
+<div id="qed" hidden><div class="hd"><button class="btn link" id="qback">‹ 報價單列表</button><h2 id="qtitle"></h2><span class="mute" id="qsaved"></span><label class="donel"><input type="checkbox" id="qdone">已結案</label><button class="btn" id="qcopy">複製成新報價單</button><button class="btn del" id="qdel">刪除</button><button class="btn pri" id="qpdf">下載 PDF</button></div>
 <div class="qwrap"><div id="qpages"></div>
 <div class="qside">
 <div class="card"><div class="ct">客戶資料</div><div class="qmeta"><label>客戶姓名<input id="qn"></label><label>店家名稱<input id="qs"></label><label>填表日期<input type="date" id="qd"></label><label>車型<select id="qty"><option>棚式</option><option>鷗翼</option><option>硬棚</option><option>廂型車</option></select></label></div></div>
@@ -123,8 +145,8 @@ table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px}
 </div></div></div>
 </section>
 <section id="qset" hidden><div class="hd"><h2>選配與預設價格</h2><span class="mute" id="qcs"></span><button class="btn" id="qcr">恢復原本的預設</button><button class="btn pri" id="qcv">儲存</button></div>
-<p class="mute" style="margin:-6px 0 12px">「固定」是每份新報價單都會先帶入的項目；「選配」會出現在報價單右邊的勾選清單。有數量和單價的項目，合計會自動算。改這裡不會影響已經開好的報價單。</p>
-<div class="card"><div class="sc" style="max-height:calc(100vh - 230px)"><table class="t qcfg"><thead><tr><th style="width:88px">類型</th><th style="width:112px">區塊</th><th>描述</th><th class="n" style="width:80px">數量</th><th class="n" style="width:96px">單價</th><th class="n" style="width:104px">合計</th><th style="width:104px">限定車型</th><th style="width:40px"></th></tr></thead><tbody id="qcb"></tbody></table></div>
+<p class="mute tip">「固定」是每份新報價單都會先帶入的項目；「選配」會出現在報價單右邊的勾選清單。有數量和單價的項目，合計會自動算。改這裡不會影響已經開好的報價單。</p>
+<div class="card"><div><table class="t qcfg"><thead><tr><th style="width:88px">類型</th><th style="width:112px">區塊</th><th>描述</th><th class="n" style="width:80px">數量</th><th class="n" style="width:96px">單價</th><th class="n" style="width:104px">合計</th><th style="width:104px">限定車型</th><th style="width:40px"></th></tr></thead><tbody id="qcb"></tbody></table></div>
 <div class="bar" style="border-top:1px solid var(--line);border-bottom:0"><button class="btn" id="qca">＋ 新增一列</button></div></div>
 <div class="card"><div class="ct">預設條款<span class="sp mute">一行一條</span></div><div class="qmeta" style="grid-template-columns:1fr"><textarea id="qct" rows="8"></textarea></div></div></section>
 </main></div>
@@ -168,9 +190,15 @@ const qtot=r=>(+r.q&&+r.u)?(+r.q)*(+r.u):(+String(r.t).replace(/[,\s]/g,'')||0);
 const qcalc=q=>{const sub=q.rows.reduce((n,r)=>n+qtot(r),0),tax=Math.round(sub*.05),tot=sub+tax,rd=+(q.rnd??1000),fin=rd?Math.floor(tot/rd)*rd:tot,paid=(q.pays||[]).reduce((n,p)=>n+(+p.a||0),0);return{sub,tax,tot,fin,paid,bal:fin-paid}};
 const roc=d=>{const[y,m,dd]=(d||today()).split('-');return `${y-1911} 年 ${+m} 月 ${+dd} 日`};
 function quote(){if(!qid||!quotes[qid]){$('#qlist').hidden=false;$('#qed').hidden=true;qlist();return}$('#qlist').hidden=true;$('#qed').hidden=false;if(!Q||Q._id!==qid)qopen(qid)}
-function qlist(){const s=$('#qq').value.trim().toLowerCase(),L=Object.entries(quotes).filter(([,q])=>q&&q.rows&&(!s||(q.shop+' '+q.name).toLowerCase().includes(s))).sort((a,b)=>(b[1].date||'').localeCompare(a[1].date||''));
-$('#qtb').innerHTML=L.map(([id,q])=>{const c=qcalc(q);return `<tr class="k" data-q="${esc(id)}"><td class="nw">${esc((q.date||'').replace(/-/g,'/'))}</td><td>${esc(q.shop)}</td><td>${esc(q.name)}</td><td>${esc(q.type)}</td><td class="n">${fmt(c.fin)}</td><td class="n">${c.paid?fmt(c.paid):''}</td><td class="n">${fmt(c.bal)}</td></tr>`}).join('')||'<tr><td colspan="7" class="mute" style="padding:30px;text-align:center">還沒有報價單，按右上「新增報價單」</td></tr>'}
-function qopen(id){if(EO)eoEnd();Q={...JSON.parse(JSON.stringify(quotes[id])),_id:id};$('#qn').value=Q.name||'';$('#qs').value=Q.shop||'';$('#qd').value=Q.date||today();$('#qty').value=Q.type||'棚式';$('#qnote').value=Q.note||'';$('#qrnd').value=String(Q.rnd??1000);$('#qterm').value=Q.terms??QTERM;$('#qsaved').textContent='';qdraw()}
+let qf='';
+function qlist(){const s=$('#qq').value.trim().toLowerCase(),A=Object.entries(quotes).filter(([,q])=>q&&q.rows&&(!s||(q.shop+' '+q.name).toLowerCase().includes(s))),L=A.filter(([,q])=>qf===''||!!q.done===(qf==='1')).sort((a,b)=>(b[1].date||'').localeCompare(a[1].date||''));
+$$('#qtabs button').forEach(b=>{const f=b.dataset.f;b.setAttribute('aria-pressed',f===qf);b.lastChild.textContent=A.filter(([,q])=>f===''||!!q.done===(f==='1')).length});
+$('#qtb').innerHTML=L.map(([id,q])=>{const c=qcalc(q);return `<tr class="k${q.done?' done':''}" data-q="${esc(id)}"><td>${esc((q.date||'').replace(/-/g,'/'))}</td><td class="shop">${esc(q.shop||'未命名')}</td><td>${esc(q.name)}</td><td>${esc(q.type)}</td><td class="n">${fmt(c.fin)}</td><td class="n">${c.paid?fmt(c.paid):'–'}</td><td class="n bal">${fmt(c.bal)}</td><td class="ck"><label><input type="checkbox" data-done="${esc(id)}" aria-label="${esc(q.shop)} 已結案"${q.done?' checked':''}></label></td></tr>`}).join('')||`<tr><td colspan="8" class="mute" style="height:120px;text-align:center">${s?'找不到符合的報價單':qf==='1'?'還沒有結案的報價單':qf==='0'?'沒有進行中的報價單':'還沒有報價單，按右上「新增報價單」'}</td></tr>`}
+$('#qtabs').onclick=e=>{const b=e.target.closest('button');if(b){qf=b.dataset.f;qlist()}};
+const qmark=async(id,v)=>{const old=!!quotes[id].done;quotes[id].done=v;qlist();try{await db.doc('quotes/'+id).set({done:v})}catch(x){if(quotes[id])quotes[id].done=old;qlist();fail(x)}};
+$('#qtb').addEventListener('change',e=>{const id=e.target.dataset.done;if(!id)return;const v=e.target.checked;qmark(id,v);say(`「${quotes[id].shop||'未命名'}」${v?'已結案':'改回進行中'}`,()=>qmark(id,!v))});
+$('#qdone').onchange=e=>{Q.done=e.target.checked;qsave()};
+function qopen(id){if(EO)eoEnd();Q={...JSON.parse(JSON.stringify(quotes[id])),_id:id};$('#qdone').checked=!!Q.done;$('#qn').value=Q.name||'';$('#qs').value=Q.shop||'';$('#qd').value=Q.date||today();$('#qty').value=Q.type||'棚式';$('#qnote').value=Q.note||'';$('#qrnd').value=String(Q.rnd??1000);$('#qterm').value=Q.terms??QTERM;$('#qsaved').textContent='';qdraw()}
 function qdraw(){qopts();qpaysDraw();qlayout();$('#qtitle').textContent=(Q.shop||'未命名')+' 報價單'}
 function qopts(){if(EO)return;const ty=Q.type,have=new Set(Q.rows.map(r=>r.d));$('#qopts').innerHTML=QSEC.map(s=>{const o=QOPT.filter(a=>a[0]===s&&(!a[5]||a[5]===ty));return o.length?`<h4>${s}</h4>`+o.map(a=>`<label><input type="checkbox" data-o="${esc(a[1])}"${have.has(a[1])?' checked':''}>${esc(a[1])}<span>${a[3]?(a[2]>1?a[2]+'×':'')+fmt(a[3]):a[4]?fmt(a[4]):''}</span></label>`).join(''):''}).join('')}
 function qpaysDraw(){$('#qpays').innerHTML=(Q.pays||[]).map((p,i)=>`<div class="qpay" data-i="${i}"><input data-k="d" value="${esc(p.d)}" placeholder="9/21"><input data-k="m" value="${esc(p.m)}" placeholder="收訂金"><input data-k="a" class="n" value="${esc(p.a)}" placeholder="金額"><button class="btn link" data-x="${i}" title="移除">✕</button></div>`).join('')||'<p class="mute" style="padding:0 14px;margin:4px 0">還沒有收款</p>'}
@@ -199,7 +227,7 @@ $('#qnew').onclick=async()=>{const id='q'+nid(),ty=$('#qnt').value,d={name:'',sh
 $('#qimp').onclick=()=>$('#qimf').click();
 $('#qimf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let L;try{L=Object.entries(JSON.parse(await f.text()).quotes);if(!L.length||L.some(([id,q])=>!/^[\w-]+$/.test(id)||!Array.isArray(q?.rows)))throw 0}catch{say('這個檔案不是報價單資料');return}
 let n=0,k=0;try{for(const[id,q]of L){if(quotes[id]){k++;continue}await db.doc('quotes/'+id).set({...q,deleted:false});quotes[id]=q;n++}say(`匯入了 ${n} 份`+(k?`，${k} 份已經有了，沒有覆蓋`:''))}catch(x){fail(x)}qlist()};
-$('#qtb').onclick=e=>{const id=e.target.closest('tr')?.dataset.q;if(id){qid=id;Q=null;quote()}};$('#qq').oninput=qlist;
+$('#qtb').onclick=e=>{if(e.target.closest('.ck'))return;const id=e.target.closest('tr')?.dataset.q;if(id){qid=id;Q=null;quote()}};$('#qq').oninput=qlist;
 $('#qback').onclick=async()=>{if(EO)eoEnd();if(qtm){clearTimeout(qtm);await qsave(1)}qid='';Q=null;quote()};
 for(const[k,s]of[['name','#qn'],['shop','#qs'],['date','#qd'],['note','#qnote'],['terms','#qterm']])$(s).addEventListener('input',e=>{Q[k]=e.target.value;if(k==='shop')$('#qtitle').textContent=(Q.shop||'未命名')+' 報價單';clearTimeout(Q._lt);Q._lt=setTimeout(qlayout,350);qsave()});
 $('#qty').onchange=e=>{Q.type=e.target.value;qopts();qfix()};$('#qrnd').onchange=e=>{Q.rnd=+e.target.value;qfix()};
@@ -223,7 +251,7 @@ $('#qpages').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest
 $('#qpages').addEventListener('mousedown',e=>{if(e.target.closest('button'))e.preventDefault()});
 $('#qpages').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.add){let at=-1;Q.rows.forEach((x,i)=>{if(x.s===b.dataset.add)at=i});if(at<0){const si=QSEC.indexOf(b.dataset.add);Q.rows.forEach((x,i)=>{if(QSEC.indexOf(x.s)<si)at=i})}Q.rows.splice(at+1,0,{s:b.dataset.add,d:'',q:'',u:'',t:''});qfix();const tr=$(`#qpages tr[data-i="${at+1}"] [data-k="d"]`);tr?.focus();return}
 const i=+b.closest('tr').dataset.i,a=b.dataset.a;if(a==='del'){Q.rows.splice(i,1);qopts()}else{const j=a==='up'?i-1:i+1;if(j<0||j>=Q.rows.length||Q.rows[j].s!==Q.rows[i].s)return;[Q.rows[i],Q.rows[j]]=[Q.rows[j],Q.rows[i]]}qfix()};
-$('#qcopy').onclick=async()=>{const{_id,...d}=Q,id='q'+nid(),c={...JSON.parse(JSON.stringify(d)),name:'',shop:(d.shop||'')+'（複製）',date:today(),pays:[],note:''};try{await db.doc('quotes/'+id).set(c);quotes[id]=c;qid=id;Q=null;quote();say('複製好了，改店家名稱就可以用')}catch(x){fail(x)}};
+$('#qcopy').onclick=async()=>{const{_id,...d}=Q,id='q'+nid(),c={...JSON.parse(JSON.stringify(d)),name:'',shop:(d.shop||'')+'（複製）',date:today(),pays:[],note:'',done:false};try{await db.doc('quotes/'+id).set(c);quotes[id]=c;qid=id;Q=null;quote();say('複製好了，改店家名稱就可以用')}catch(x){fail(x)}};
 let qarm=0;$('#qdel').onclick=async e=>{if(!qarm){qarm=1;e.target.textContent='再按一次確定刪除';setTimeout(()=>{qarm=0;e.target.textContent='刪除'},4000);return}qarm=0;clearTimeout(qtm);const id=qid,old=quotes[id];try{await db.doc('quotes/'+id).set({deleted:true});delete quotes[id];qid='';Q=null;quote();say('刪除了',async()=>{await db.doc('quotes/'+id).set(old);quotes[id]=old})}catch(x){fail(x)}};
 const qlib=()=>window.html2canvas&&window.jspdf?Promise.resolve():Promise.all(['https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js','https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'].map(u=>new Promise((r,j)=>{const s=document.createElement('script');s.src=u;s.onload=r;s.onerror=j;document.head.append(s)})));
 $('#qpdf').onclick=async()=>{const b=$('#qpdf');b.disabled=true;b.textContent='產生中…';try{await qlib();document.activeElement?.blur?.();await new Promise(r=>setTimeout(r,200));qlayout();const box=$('#qpages').cloneNode(true);box.removeAttribute('id');box.classList.add('capture');box.style.cssText='position:fixed;left:-9000px;top:0;display:flex;flex-direction:column';document.body.append(box);const pdf=new window.jspdf.jsPDF({unit:'pt',format:'a4'});const ps=[...box.querySelectorAll('.qpage')];for(let i=0;i<ps.length;i++){const cv=await window.html2canvas(ps[i],{scale:2,backgroundColor:'#fff',useCORS:true});if(i)pdf.addPage();pdf.addImage(cv.toDataURL('image/jpeg',.92),'JPEG',0,0,595.28,841.89)}box.remove();
